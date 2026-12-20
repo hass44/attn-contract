@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attn-contract"
+version = "0.3.0"
+description = "Check what a transformer's attention actually does on the call path you use: direction, padding, cache, prediction offset, mask token, block structure."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+keywords = ["transformers", "attention", "diffusion language models", "testing", "pytest"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Framework :: Pytest",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+hf = ["torch", "transformers>=4.40"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/hass44/attn-contract"
+Issues = "https://github.com/hass44/attn-contract/issues"
+
+[project.scripts]
+attn-contract = "attn_contract.cli:main"
+
+[project.entry-points.pytest11]
+attn_contract = "attn_contract.pytest_plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
