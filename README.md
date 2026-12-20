@@ -2,6 +2,8 @@
 
 **Check what your model's attention actually does, on the call path you actually use.**
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hass44/attn-contract/blob/main/notebooks/quickstart.ipynb) [![tests](https://github.com/hass44/attn-contract/actions/workflows/tests.yml/badge.svg)](https://github.com/hass44/attn-contract/actions/workflows/tests.yml)
+
 Whether a transformer attends causally, bidirectionally or in blocks is decided by the *call*: the attention
 backend, whether a mask is passed, padding, the cache, the library version. The checkpoint alone does not decide it.
 When the call path is wrong nothing crashes; the numbers are just different. `attn-contract` measures the behaviour
