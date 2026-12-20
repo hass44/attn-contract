@@ -7,7 +7,7 @@ name = "attn-contract"
 version = "0.3.0"
 description = "Check what a transformer's attention actually does on the call path you use: direction, padding, cache, prediction offset, mask token, block structure."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = { text = "MIT" }
 dependencies = []
 keywords = ["transformers", "attention", "diffusion language models", "testing", "pytest"]
